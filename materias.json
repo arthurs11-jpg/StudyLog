@@ -1,0 +1,14 @@
+[
+  {"id": 1,  "nome": "Estrutura de Dados",        "area": "Computação",  "meta_semanal_min": 240},
+  {"id": 2,  "nome": "Algoritmos",                 "area": "Computação",  "meta_semanal_min": 240},
+  {"id": 3,  "nome": "Banco de Dados",             "area": "Computação",  "meta_semanal_min": 180},
+  {"id": 4,  "nome": "Redes de Computadores",      "area": "Computação",  "meta_semanal_min": 150},
+  {"id": 5,  "nome": "Engenharia de Software",     "area": "Computação",  "meta_semanal_min": 150},
+  {"id": 6,  "nome": "Cálculo I",                  "area": "Matemática",  "meta_semanal_min": 240},
+  {"id": 7,  "nome": "Álgebra Linear",             "area": "Matemática",  "meta_semanal_min": 180},
+  {"id": 8,  "nome": "Probabilidade e Estatística","area": "Matemática",  "meta_semanal_min": 150},
+  {"id": 9,  "nome": "Física Geral",               "area": "Ciências",    "meta_semanal_min": 180},
+  {"id": 10, "nome": "Inglês Técnico",             "area": "Linguagens",  "meta_semanal_min": 90},
+  {"id": 11, "nome": "Metodologia Científica",     "area": "Humanas",     "meta_semanal_min": 60},
+  {"id": 12, "nome": "Sistemas Operacionais",      "area": "Computação",  "meta_semanal_min": 150}
+]
