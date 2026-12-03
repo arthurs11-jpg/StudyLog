@@ -25,7 +25,7 @@ def ler_inteiro(mensagem, minimo):
 
 def mostrar_catalogo(conn):
     for id, nome, area, meta in banco_estudos.listar_materias(conn):
-        print(f"{id:>2}. {nome:<28} {area:<12} meta {tempo.formatar_duracao(meta)}/semana")
+        print(f"{id:>2}. {nome:<38} {area:<21} meta {tempo.formatar_duracao(meta)}/semana")
 
 
 def mostrar_historico(conn, perfil):
