@@ -1,12 +1,6 @@
 """StudyLog - menu, histórico e relatórios."""
-import json
-from datetime import date
-
 import banco_estudos
 import tempo
-
-ARQ_RELATORIO = "relatorio_estudos.json"
-
 
 def ler_texto(mensagem):
     while True:
@@ -46,21 +40,6 @@ def mostrar_historico(conn, perfil):
     print(f"Total: {tempo.formatar_duracao(total)} em {len(linhas)} sessão(ões)")
 
 
-def exportar_relatorio(conn):
-    top = banco_estudos.mais_estudadas(conn)
-    perfis = banco_estudos.tempo_por_perfil(conn)
-    relatorio = {
-        "data_geracao": date.today().isoformat(),
-        "ranking_disciplinas": [{"materia": n, "minutos": m, "tempo": tempo.formatar_duracao(m)}
-                                for n, m in top],
-        "resumo_por_estudante": [{"perfil": p, "minutos": m, "tempo": tempo.formatar_duracao(m)}
-                                 for p, m in perfis],
-    }
-    with open(ARQ_RELATORIO, "w", encoding="utf-8") as f:
-        json.dump(relatorio, f, ensure_ascii=False, indent=2)
-    print(f"{ARQ_RELATORIO} gravado ({len(top)} matérias, {len(perfis)} perfis).")
-
-
 def main():
     conn = banco_estudos.conectar()
     importadas = banco_estudos.importar_materias(conn)
@@ -72,7 +51,7 @@ def main():
         print(f"===== STUDYLOG ({perfil}) =====")
         print("1 - Ver catálogo de matérias\n2 - Registrar sessão de estudo\n3 - Meu histórico")
         print("4 - Matérias mais estudadas\n5 - Tempo estudado por perfil")
-        print("6 - Exportar relatório JSON\n7 - Trocar de perfil\n0 - Sair")
+        print("6 - Trocar de perfil\n0 - Sair")
         opcao = input("Escolha: ").strip()
 
         if opcao == "1":
@@ -100,8 +79,6 @@ def main():
             if len(linhas) == 0:
                 print("Ninguém estudou nada ainda.")
         elif opcao == "6":
-            exportar_relatorio(conn)
-        elif opcao == "7":
             perfil = ler_texto("Nome do estudante: ")
         elif opcao == "0":
             break
